@@ -1,0 +1,19 @@
+services:
+  kong:
+    image: kong:3.9
+    container_name: kong
+    environment:
+      KONG_DATABASE: "off"                      # DB-less mod
+      KONG_DECLARATIVE_CONFIG: /kong/kong.yml  # config dosyası
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_LISTEN: 0.0.0.0:8001
+      KONG_PROXY_LISTEN: 0.0.0.0:8000
+    ports:
+      - "8000:8000"  # proxy
+      - "8001:8001"  # admin API
+    volumes:
+      - ./kong/kong.yml:/kong/kong.yml
+    command: kong start -c /kong/kong.yml

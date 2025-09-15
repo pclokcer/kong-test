@@ -1,0 +1,90 @@
+_format_version: "3.0"
+_transform: true
+
+# ---------------------------
+# Service
+# ---------------------------
+services:
+  - name: my-service
+    url: http://host.docker.internal:9000   # Backend servisin URL’si
+    routes:
+      # 1️⃣ POST /api/v1/test için özel rate limit
+      - name: test
+        paths:
+          - /api/v1/test
+        strip_path: false
+        methods:
+          - GET
+      # 1️⃣ POST /api/v1/deneme için özel rate limit
+      - name: deneme
+        paths:
+          - /api/v1/deneme
+        strip_path: false
+        methods:
+          - GET
+
+      # 2️⃣ /api/v1/* için diğer endpointler
+      - name: api-v1-route
+        paths:
+          - /api/v1
+        strip_path: false
+
+  - name: ws-service
+    url: http://localhost:9001   # WebSocket backend
+    routes:
+      - name: ws-route
+        paths:
+          # http://localhost:9001 socket io mantığında direk istek atılması gerek
+          - /socket.io
+        protocols:
+          - http
+        strip_path: false
+
+# ---------------------------
+# JWT Consumer
+# ---------------------------
+consumers:
+  - custom_id: jwt-consumer-id
+    username: jwt-consumer
+    tags:
+      - jwt
+
+
+# ---------------------------
+# Plugins
+# ---------------------------
+plugins:
+  - name: jwt
+    route: api-v1-route
+    config:
+      anonymous: jwt-consumer
+      header_names: 
+        - authorization
+      claims_to_verify: 
+        - exp 
+      run_on_preflight: true
+      key_claim_name: iss
+
+  - name: rate-limiting
+    route: api-v1-route
+    config:
+      minute: 5       # 1 dakika içinde max 5 istek
+      limit_by: ip
+      policy: local
+      fault_tolerant: true
+
+  - name: rate-limiting
+    route: deneme
+    config:
+      minute: 10
+      limit_by: ip
+      policy: local
+      fault_tolerant: true
+
+  - name: rate-limiting
+    route: test
+    config:
+      minute: 15
+      limit_by: ip
+      policy: local
+      fault_tolerant: true
