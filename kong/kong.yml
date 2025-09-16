@@ -2,11 +2,80 @@ _format_version: "3.0"
 _transform: true
 
 # ---------------------------
+# SSL CERTIFICATE
+# ---------------------------
+certificates:
+  - id: a41f75c0-c1d7-45ff-bb96-46828121cce3
+    cert: |
+      -----BEGIN CERTIFICATE-----
+      MIIDCTCCAfGgAwIBAgIUAbXU5VzONek1TG1LzfT8y2G4ur0wDQYJKoZIhvcNAQEL
+      BQAwFDESMBAGA1UEAwwJbG9jYWxob3N0MB4XDTI1MDkxNjA5MDcyNVoXDTI2MDkx
+      NjA5MDcyNVowFDESMBAGA1UEAwwJbG9jYWxob3N0MIIBIjANBgkqhkiG9w0BAQEF
+      AAOCAQ8AMIIBCgKCAQEA7h3NNF6P3WWnLtTZtLjQWTBirh7FToA5/mz0qVbJUrp5
+      1kHgTSHd7NycJED3mj44VmRPZug3eMcsctxtp+cPy7bb58l6Xt4xFTAMdVPs+D+a
+      Pr6j3IozWWqPVL7o9zy/zGuSlf4m0LZGbPmqxOgvtiL6hNL10BMWrl4c+8UDhELf
+      IsYwP5DiETKrMnIqwPSM1XvKnfV5quSS34DncpuIl+FkDYO9i4TN9UdOjSJGOYKz
+      U8gvORPRiAZgnuK8a1Ksmq+Ygjev+30hgfjx2n+o5hO2Z5/eCrmV7Z2FHrZYVfo2
+      wPBjb5PfRKC34aLKaSX/601uvUWrf+PW3hs2TUGxNwIDAQABo1MwUTAdBgNVHQ4E
+      FgQU/Bg2Tva2ZytHjIB37bW7UU45bJ8wHwYDVR0jBBgwFoAU/Bg2Tva2ZytHjIB3
+      7bW7UU45bJ8wDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAIBQG
+      FExnqbRTn9YTIjSuWam1sEXYc4gmyqp1PipRvMewIotSpOpeJwWBYeaON4pD/JB7
+      YijPxjiGvYQiSxxVuqUePO8kJRvcKVy5uP2f5L9ofNU0f7kZfuHGMvx6ApksY++H
+      9XGpYRwhOgYHcgqCxTVjZ3fWjlJrwi6mGrbI+04c1sOV4RbQm9PYsNsQcRPq3stw
+      K0Hi4NwVumbnh1VqrIYvNH4qonAx3hmEa3QFC39duDSfCu8C5aL/N8to7EXzJv4s
+      i5/xRV9OipwMZByahbZ9LAxPyEgoPkzyhOhucnDRjhDYMSkeomkt7et+4YXCGRWl
+      KpApD18p3Q1A4wtoRA==
+      -----END CERTIFICATE-----
+    key: |
+      -----BEGIN RSA PRIVATE KEY-----
+      MIIEpAIBAAKCAQEA7h3NNF6P3WWnLtTZtLjQWTBirh7FToA5/mz0qVbJUrp51kHg
+      TSHd7NycJED3mj44VmRPZug3eMcsctxtp+cPy7bb58l6Xt4xFTAMdVPs+D+aPr6j
+      3IozWWqPVL7o9zy/zGuSlf4m0LZGbPmqxOgvtiL6hNL10BMWrl4c+8UDhELfIsYw
+      P5DiETKrMnIqwPSM1XvKnfV5quSS34DncpuIl+FkDYO9i4TN9UdOjSJGOYKzU8gv
+      ORPRiAZgnuK8a1Ksmq+Ygjev+30hgfjx2n+o5hO2Z5/eCrmV7Z2FHrZYVfo2wPBj
+      b5PfRKC34aLKaSX/601uvUWrf+PW3hs2TUGxNwIDAQABAoIBAFklnyX0IThqTmUi
+      Gz+l0ZsSml9F9eil6RBwCkk7zLPETMkCcM9v1n5POcX47Lo6gS0W8QM9/UaiiumV
+      zRgHUcqa80mcDMxns0iTbJagjR+D8GN9TCvNMdxQIMlBkEa/367Qt1ighjethkBW
+      WLDPnM072z7PHGiCPQObCI7Z+68QAT4ePqnQPxIfZ4Nz1zUMjPqRPEqboirb4BwB
+      zqftXw6pyVuq58a6Qywb6huwOnlTHNCClGs8RvUFC998x0+tZfR+aLnGRZEqb3QE
+      beYWh4I2pqG6mGXbVD37ou/MP1o29J36kpzCUiCV/OnYER5Zs2zg8KZ5vdeRinvX
+      IhElqAECgYEA/MbQWiLF96JxyBteA2bffYyTcMxA4cN0CaSJPEoMKIGX94BhP28l
+      8Dtvh3Vc9EcdltlujEbFW1h67+HQqvUKJ5LcNzU1kM39tlSRTYoGbCpUCcgzObf5
+      WJtOGCROiIQwOCH/gTITLhqMMp0ZWFPywKvL6YLUUJM8SwxiIDDpw7cCgYEA8Sch
+      MMJoKZgWLO46MBtbkexb4lWrx39KXBMh9a2mwd7wHJ1IhMV1N04tWitx9Bx9Fhiy
+      kDBRHBvjPZutFUFQjrF5GG4n8LD2MFkEy1oGvhpWqUeveoAeia6g4cyW5bRXkg83
+      KJybKdSbRBR9eoebZei8ZFj3sg123LprEIPufoECgYEAlprB8qI7PzLLBgXAOtil
+      GcGS6ybXFWwFi+U7Wu9nVQ75gx47UrcfbIWNCrETY/unFoSPyAY2ehk6jggF8oWy
+      uidXC5GpS5BftK2oMQGml/WUQovEcYQ6jN9jZSDkpZPUwu0GtWwnX1Wz6EgPnL/P
+      p5n0ETnA1A0VZEWJhVJ/RPsCgYAo/NCcW/6eSzZBrr//GzdGJxk67/rBbrYxziKw
+      gjJcs0q2YllID9OrccMtl0LIDeuIzOvUrBGtKGRIPWR+v1o01p9Rcq+hLkK51veE
+      pKmOuCVQolmGBa6rEh5QIpjnM+7KaYGjinKo+nTlbmIhaFkWSidzGtgG0FkKjTjT
+      Vsk7gQKBgQDawcpS4RgUG9pGJlbmQoB61Fd12HPDdeAKUy5esUmyB0OpLLmRVVQk
+      QZy3Bd2nu/dsNq28gt8ynFeWd9T4TkAIKFViHqmkAWBiWzkAN3AzL3T8tV43Aj1q
+      ozOefGirgCZPC19BDf8v19hFqUo60dLhyAbMWg50wYc7Anbhhoc1DQ==
+      -----END RSA PRIVATE KEY-----
+    snis: 
+      - name: localhost
+    tags: 
+      - localhost
+
+# ---------------------------
+# Load Balancer
+# ---------------------------
+upstreams:
+  - name: my-backend-upstream
+    targets:
+      - target: host.docker.internal:9000
+        weight: 100
+      - target: host.docker.internal:9001
+        weight: 100
+
+# ---------------------------
 # Service
 # ---------------------------
 services:
   - name: my-service
-    url: http://host.docker.internal:9000   # Backend servisin URL’si
+    host: my-backend-upstream   # Backend servisin URL’si
     routes:
       # 1️⃣ POST /api/v1/test için özel rate limit
       - name: test
@@ -48,7 +117,6 @@ consumers:
     username: jwt-consumer
     tags:
       - jwt
-
 
 # ---------------------------
 # Plugins
