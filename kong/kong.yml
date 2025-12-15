@@ -54,9 +54,9 @@ certificates:
       QZy3Bd2nu/dsNq28gt8ynFeWd9T4TkAIKFViHqmkAWBiWzkAN3AzL3T8tV43Aj1q
       ozOefGirgCZPC19BDf8v19hFqUo60dLhyAbMWg50wYc7Anbhhoc1DQ==
       -----END RSA PRIVATE KEY-----
-    snis: 
+    snis:
       - name: localhost
-    tags: 
+    tags:
       - localhost
 
 # ---------------------------
@@ -75,16 +75,23 @@ upstreams:
 # ---------------------------
 services:
   - name: my-service
-    host: my-backend-upstream   # Backend servisin URL’si
+    host: my-backend-upstream
     routes:
-      # 1️⃣ POST /api/v1/test için özel rate limit
       - name: test
         paths:
           - /api/v1/test
         strip_path: false
         methods:
           - GET
-      # 1️⃣ POST /api/v1/deneme için özel rate limit
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 5 # 1 dakika içinde max 5 istek
+              limit_by: header
+              policy: local
+              fault_tolerant: true
+              header_name: x-real-ip
+
       - name: deneme
         paths:
           - /api/v1/deneme
@@ -92,14 +99,21 @@ services:
         methods:
           - GET
 
-      # 2️⃣ /api/v1/* için diğer endpointler
       - name: api-v1-route
         paths:
           - /api/v1
         strip_path: false
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 5
+              limit_by: header
+              policy: local
+              fault_tolerant: true
+              header_name: x-real-ip
 
   - name: ws-service
-    url: http://localhost:9001   # WebSocket backend
+    url: http://localhost:9001
     routes:
       - name: ws-route
         paths:
@@ -126,33 +140,9 @@ plugins:
     route: api-v1-route
     config:
       anonymous: jwt-consumer
-      header_names: 
+      header_names:
         - authorization
-      claims_to_verify: 
-        - exp 
+      claims_to_verify:
+        - exp
       run_on_preflight: true
       key_claim_name: iss
-
-  - name: rate-limiting
-    route: api-v1-route
-    config:
-      minute: 5       # 1 dakika içinde max 5 istek
-      limit_by: ip
-      policy: local
-      fault_tolerant: true
-
-  - name: rate-limiting
-    route: deneme
-    config:
-      minute: 10
-      limit_by: ip
-      policy: local
-      fault_tolerant: true
-
-  - name: rate-limiting
-    route: test
-    config:
-      minute: 15
-      limit_by: ip
-      policy: local
-      fault_tolerant: true
